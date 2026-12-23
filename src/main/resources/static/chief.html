@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html class="light" lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Rapor Onay ve İnceleme Paneli - Şef Yönetim Paneli</title>
+    
+    <!-- Tailwind CSS & Fonts -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto+Flex:ital,opsz,wght@0,8..144,100..1000;1,8..144,100..1000&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#b30000",
+                        "primary-container": "#e30613",
+                        "on-primary": "#ffffff",
+                        "secondary": "#575f67",
+                        "background": "#f8f9fb",
+                        "on-background": "#191c1e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f4f6",
+                        "inverse-surface": "#2e3132",
+                        "outline-variant": "#e9bcb6",
+                        "error": "#ba1a1a"
+                    },
+                    "fontFamily": {
+                        "headline": ["Montserrat"],
+                        "body": ["Roboto Flex"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Roboto Flex', sans-serif; background-color: #F4F5F7; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .CORPORATION-shadow { box-shadow: 0px 4px 12px rgba(29, 29, 27, 0.08); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #2e3132; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b30000; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body overflow-x-hidden">
+
+<!-- Standardized SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-inverse-surface flex flex-col py-10 z-50">
+    <div class="px-6 mb-10">
+        <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-red-600 text-white font-bold text-lg">C</span>
+            <span class="text-white font-bold text-xl tracking-widest font-headline">CORPORATION</span>
+        </div>
+    </div>
+    <nav class="flex-grow space-y-2 px-2">
+        <!-- Aktif Sayfa (Kırmızı) -->
+        <a class="flex items-center gap-3 py-3 px-4 bg-primary text-on-primary rounded-lg mx-2 transition-all shadow-sm" href="chief.html">
+            <span class="material-symbols-outlined">rate_review</span>
+            <span class="font-bold text-xs uppercase tracking-wider font-headline">Onay ve İnceleme</span>
+        </a>
+        <!-- Pasif Sayfa -->
+        <a class="flex items-center gap-3 py-3 px-4 text-gray-300 hover:text-white transition-colors duration-200" href="chief-archive.html">
+            <span class="material-symbols-outlined">archive</span>
+            <span class="font-bold text-xs uppercase tracking-wider font-headline">Rapor Arşivi</span>
+        </a>
+        <a class="flex items-center gap-3 py-3 px-4 text-gray-300 hover:text-white transition-colors duration-200" href="#">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-bold text-xs uppercase tracking-wider font-headline">Settings</span>
+        </a>
+    </nav>
+    <div class="mt-auto px-2">
+        <a class="w-full flex items-center gap-3 py-3 px-4 text-red-400 hover:bg-red-500/10 transition-colors duration-200" href="login.html">
+            <span class="material-symbols-outlined">logout</span>
+            <span class="font-bold text-xs uppercase tracking-wider font-headline">Log Out</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col">
+    <!-- Standardized TopAppBar -->
+    <header class="sticky top-0 z-40 flex flex-col w-full bg-surface-container-lowest border-b border-outline-variant">
+        <div class="max-w-[1280px] w-full mx-auto px-10 py-4 flex items-center justify-between">
+            <div class="flex flex-col">
+                <h1 class="text-2xl font-bold text-[#b30000] font-headline">Rapor Onay ve İnceleme Paneli</h1>
+                <p class="text-xs text-[#6c757d] font-body mt-0.5">Rapor Yönetimi - Şef Yönetim Paneli</p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="material-symbols-outlined p-2 text-secondary hover:bg-surface-container-low transition-colors rounded-full">notifications</button>
+                <button class="material-symbols-outlined p-2 text-secondary hover:bg-surface-container-low transition-colors rounded-full">history</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- User Info Card -->
+    <div class="bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+        <div class="max-w-[1280px] mx-auto px-10 py-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div class="flex flex-col gap-1">
+                <h1 id="userInfoName" class="text-xl text-on-surface font-bold font-headline">İrem Şef</h1>
+                <p id="userInfoSicil" class="text-sm text-secondary">Sicil No: 67890</p>
+            </div>
+            <!-- Dynamic Period & Deadline Section -->
+            <div class="flex flex-wrap gap-6 md:gap-10">
+                <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2 text-primary font-headline">
+                        <span class="material-symbols-outlined text-sm">calendar_today</span>
+                        <span id="currentWeekTitle" class="text-lg font-semibold">--. Hafta</span>
+                    </div>
+                    <p id="currentWeekRange" class="text-xs text-secondary">Yükleniyor...</p>
+                </div>
+                <div class="h-10 w-px bg-outline-variant/60 hidden md:block"></div>
+                <div class="flex flex-col gap-1">
+                    <div class="flex items-center gap-2 text-error font-headline">
+                        <span class="material-symbols-outlined text-sm">alarm</span>
+                        <span id="remainingTimeText" class="text-lg font-bold">Yükleniyor...</span>
+                    </div>
+                    <p id="deadlineDateTimeText" class="text-xs text-secondary">Son Teslim: Yükleniyor...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Content Container -->
+    <div class="p-10 space-y-6 max-w-[1280px] mx-auto w-full">
+        <!-- Filters Section (Bento Grid Style) -->
+        <div class="grid grid-cols-12 gap-6">
+            <!-- Search/Engineer Selection -->
+            <div class="col-span-12 lg:col-span-6 bg-surface-container-lowest border border-outline-variant p-6 rounded-lg CORPORATION-shadow">
+                <label class="text-xs font-bold text-gray-500 block mb-2 uppercase tracking-wider">Mühendis Seçiniz</label>
+                <div class="relative">
+                    <input id="engineerSearchInput" class="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded focus:ring-1 focus:border-primary outline-none text-sm" placeholder="İsim veya Sicil No ile ara..." type="text">
+                    <span class="material-symbols-outlined absolute left-3 top-3.5 text-secondary">search</span>
+                </div>
+            </div>
+            
+            <!-- Stats / Action Summary -->
+            <div class="col-span-12 lg:col-span-6 flex items-center justify-between bg-surface-container-lowest border border-outline-variant p-6 rounded-lg CORPORATION-shadow">
+                <div class="flex space-x-8">
+                    <div>
+                        <span class="block text-xs font-bold text-secondary uppercase tracking-wider">Bekleyen Rapor</span>
+                        <span id="statPendingCount" class="block text-2xl font-bold text-primary font-headline">0</span>
+                    </div>
+                </div>
+                <button id="btnBulkApprove" class="bg-primary hover:bg-primary-container text-white px-6 py-3 rounded font-bold text-xs transition-colors flex items-center shadow-md uppercase tracking-wider">
+                    <span class="material-symbols-outlined mr-2 text-base">done_all</span>
+                    Toplu Onayla
+                </button>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-lg CORPORATION-shadow">
+            <h3 class="text-sm font-bold text-on-surface uppercase tracking-wider mb-4 font-headline flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">settings_suggest</span>
+                Haftalık Rapor Son Teslim Günü Ayarı
+            </h3>
+            <div class="flex flex-wrap items-end gap-6">
+                <div class="w-48">
+                    <label class="text-xs font-bold text-gray-500 block mb-2 uppercase tracking-wider">Teslim Günü</label>
+                    <select id="deadlineDaySelect" class="w-full px-4 py-3 bg-white border border-gray-300 rounded focus:ring-1 focus:border-primary outline-none text-sm appearance-none font-medium">
+                        <option value="MONDAY">Pazartesi</option>
+                        <option value="TUESDAY">Salı</option>
+                        <option value="WEDNESDAY">Çarşamba</option>
+                        <option value="THURSDAY" selected>Perşembe</option>
+                        <option value="FRIDAY">Cuma</option>
+                    </select>
+                </div>
+                <div class="w-32">
+                    <label class="text-xs font-bold text-gray-500 block mb-2 uppercase tracking-wider">Saat</label>
+                    <input id="deadlineTimeInput" type="time" class="w-full px-4 py-2.5 bg-white border border-gray-300 rounded focus:ring-1 focus:border-primary outline-none text-sm font-medium" value="12:00">
+                </div>
+                <div>
+                    <button id="btnUpdateDeadline" class="bg-primary hover:bg-primary-container text-white px-6 py-3 rounded font-bold text-xs transition-colors flex items-center shadow-md uppercase tracking-wider">
+                        <span class="material-symbols-outlined mr-2 text-base">save_as</span>
+                        Günü Güncelle ve Mühendislere Bildir
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Data Table Container -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden CORPORATION-shadow">
+            <div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center bg-gray-50">
+                <h2 class="text-lg font-bold text-on-surface font-headline">Onay Bekleyen Rapor Listesi</h2>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-inverse-surface text-white border-b border-white/10">
+                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider">Mühendis Adı</th>
+                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider">Sicil No</th>
+                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider">Hafta</th>
+                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider">Rapor Dönemi</th>
+                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider">Durum</th>
+                            <th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-right">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="chiefReportTableBody" class="divide-y divide-outline-variant text-sm">
+                        <tr>
+                            <td colspan="6" class="px-6 py-8 text-center text-secondary">
+                                Raporlar yükleniyor...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- REST API JavaScript Entegrasyonu -->
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html class="light" lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Corporation Portal - Login</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Roboto+Flex:opsz,wght@8..144,400;500&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#191c1e",
+                        "secondary": "#575f67",
+                        "background": "#f8f9fb",
+                        "inverse-surface": "#2e3132",
+                        "outline-variant": "#e9bcb6",
+                        "outline": "#936e69",
+                        "primary": "#b5000b",
+                        "on-primary": "#ffffff",
+                        "CORPORATION-red": "#E30613",
+                        "surface-bright": "#f8f9fb",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Montserrat"],
+                        "body": ["Roboto Flex"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { background-color: #F4F5F7; font-family: 'Roboto Flex', sans-serif; }
+        .industrial-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("https://www.transparenttextures.com/patterns/carbon-fibre.png");
+            z-index: 10;
+        }
+        .input-focus-ring:focus-within {
+            border-color: #E30613;
+            box-shadow: 0 0 0 1px #E30613;
+        }
+    </style>
+</head>
+<body class="font-body text-on-background min-h-screen flex flex-col items-center justify-center p-4 h-screen">
+<div class="industrial-overlay"></div>
+
+<!-- Main Login Container -->
+<main class="w-full max-w-[440px] z-20">
+    <!-- Login Card -->
+    <div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg shadow-[0px_4px_24px_rgba(29,29,27,0.06)] p-8 md:p-10 transition-all duration-300 hover:shadow-[0px_4px_32px_rgba(29,29,27,0.1)]">
+        
+        <!-- Branding Section -->
+        <div class="flex flex-col items-center mb-10">
+            <div class="w-full max-w-[220px] mb-8">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-red-600 text-white font-bold text-lg">C</span>
+            </div>
+            <h1 class="font-headline text-lg font-bold text-center text-inverse-surface tracking-tight uppercase">HAFTALIK AKTİVİTE RAPORU</h1>
+            <div class="h-1 w-12 bg-CORPORATION-red mt-4 rounded-full"></div>
+        </div>
+
+        <!-- Login Form -->
+        <form class="space-y-6" id="loginForm">
+            <!-- Sicil No Input (Spring Security 'username' ile eşleşir) -->
+            <div class="space-y-2">
+                <label class="text-xs font-bold text-secondary uppercase tracking-widest block" for="sicilNo">
+                    Sicil No
+                </label>
+                <div class="relative group input-focus-ring border border-outline-variant/50 rounded-lg bg-surface-bright flex items-center transition-all duration-200">
+                    <div class="pl-4 pr-2 flex items-center justify-center text-secondary">
+                        <span class="material-symbols-outlined text-[20px]">pin</span>
+                    </div>
+                    <input class="w-full bg-transparent border-none focus:ring-0 py-3 pr-4 font-body text-base placeholder:text-outline/40" id="sicilNo" name="username" placeholder="000000" required type="text">
+                </div>
+            </div>
+
+            <!-- Şifre Input -->
+            <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                    <label class="text-xs font-bold text-secondary uppercase tracking-widest block" for="password">
+                        Şifre
+                    </label>
+                </div>
+                <div class="relative group input-focus-ring border border-outline-variant/50 rounded-lg bg-surface-bright flex items-center transition-all duration-200">
+                    <div class="pl-4 pr-2 flex items-center justify-center text-secondary">
+                        <span class="material-symbols-outlined text-[20px]">lock</span>
+                    </div>
+                    <input class="w-full bg-transparent border-none focus:ring-0 py-3 pr-2 font-body text-base placeholder:text-outline/40" id="password" name="password" placeholder="••••••••" required type="password">
+                    <button class="pr-4 flex items-center justify-center text-secondary hover:text-CORPORATION-red transition-colors" id="togglePassword" type="button">
+                        <span class="material-symbols-outlined text-[20px]" id="eyeIcon">visibility</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Section -->
+            <div class="pt-2">
+                <button class="w-full bg-CORPORATION-red hover:bg-[#b5000b] text-on-primary font-headline font-bold text-base py-4 rounded-lg shadow-sm transition-all duration-200 active:scale-[0.98] uppercase tracking-wider flex items-center justify-center gap-2" type="submit">
+                    GİRİŞ YAP
+                    <span class="material-symbols-outlined text-[18px]">login</span>
+                </button>
+            </div>
+
+            <!-- Secondary Links -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-outline-variant/20">
+                <a class="text-xs text-secondary hover:text-CORPORATION-red transition-colors flex items-center gap-1 group" href="#">
+                    <span class="material-symbols-outlined text-[16px] group-hover:rotate-12 transition-transform">key</span>
+                    Şifremi Unuttum
+                </a>
+                <a class="text-xs text-secondary hover:text-CORPORATION-red transition-colors flex items-center gap-1 group" href="#">
+                    <span class="material-symbols-outlined text-[16px]">contact_support</span>
+                    Destek Talebi
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-12 text-center">
+        <p class="text-xs text-secondary/60 max-w-[300px] mx-auto leading-relaxed">
+            © 2026 İskenderun Demir ve Çelik A.Ş.<br>Tüm hakları saklıdır.
+        </p>
+    </footer>
+</main>
+
+<script>
+    // Password Visibility Toggle
+    const passwordInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('togglePassword');
+    const eyeIcon = document.getElementById('eyeIcon');
+
+    toggleBtn.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        eyeIcon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+    });
+
+    // Form Submission / Auth Integration
+    const loginForm = document.getElementById('loginForm');
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const btn = loginForm.querySelector('button[type="submit"]');
+        const originalContent = btn.innerHTML;
+        
+        btn.disabled = true;
+        btn.innerHTML = `<span class="animate-spin material-symbols-outlined text-[18px]">progress_activity</span> BAĞLANILIYOR...`;
+        
+        const username = document.getElementById('sicilNo').value;
+        const password = document.getElementById('password').value;
+
+        try {
+            const response = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                localStorage.setItem("token", data.accessToken);
+                localStorage.setItem("role", data.role);
+                localStorage.setItem("username", data.username);
+                localStorage.setItem("fullName", data.fullName);
+                localStorage.setItem("userId", data.userId);
+
+                if (data.role === 'CHIEF') {
+                    window.location.href = 'chief-archive.html';
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } else {
+                alert('Sicil No veya Şifre hatalı!');
+                btn.innerHTML = originalContent;
+                btn.disabled = false;
+            }
+        } catch (error) {
+            console.error('Login Hatası:', error);
+            alert('Bağlantı hatası oluştu!');
+            btn.innerHTML = originalContent;
+            btn.disabled = false;
+        }
+    });
+</script>
+
+</body>
+</html>
